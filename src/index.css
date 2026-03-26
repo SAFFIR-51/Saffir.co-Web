@@ -1,0 +1,192 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+@import "tailwindcss";
+
+@theme {
+  --color-surface-container-low: #1c1b1b;
+  --color-surface-container-lowest: #0e0e0e;
+  --color-surface: #131313;
+  --color-outline-variant: #414754;
+  --color-on-surface-variant: #c1c6d7;
+  --color-primary: #adc7ff;
+  --color-on-primary-fixed: #001a41;
+  --color-electric-blue: #007BFF;
+  --color-neon-cyan: #00FFFF;
+  --font-headline: "Inter", "Pretendard", sans-serif;
+  --font-body: "Inter", "Pretendard", sans-serif;
+}
+
+body {
+  background-color: #000000;
+  color: #e5e2e1;
+  overflow-x: hidden;
+}
+
+/* Hide Unicorn Studio watermark */
+[data-us-project] a[href*="unicorn.studio"] {
+  display: none !important;
+}
+
+.glass-nav {
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.text-glow-blue {
+  text-shadow: 0 0 24px rgba(0, 123, 255, 0.6);
+}
+
+.text-glow-cyan {
+  text-shadow: 0 0 24px rgba(0, 255, 255, 0.6);
+}
+
+.border-beam {
+  position: relative;
+}
+
+.border-beam::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.border-beam:hover::after {
+  border-color: rgba(0, 255, 255, 0.5);
+  box-shadow: inset 0 0 20px rgba(0, 255, 255, 0.1), 0 0 20px rgba(0, 255, 255, 0.2);
+}
+
+.parallax-bg {
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+/* Custom scrollbar for a sleeker look */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: #1c1b1b;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #414754;
+}
+
+/* Animations */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+@keyframes grid-move {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(50px); }
+}
+.bg-cyber-grid {
+  background-size: 50px 50px;
+  background-image:
+    linear-gradient(to right, rgba(0, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 255, 255, 0.05) 1px, transparent 1px);
+  animation: grid-move 3s linear infinite;
+}
+
+.perspective-grid-container {
+  perspective: 1000px;
+  overflow: hidden;
+  position: absolute;
+  inset: 0;
+}
+
+.perspective-grid {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  left: -50%;
+  top: -50%;
+  transform: rotateX(60deg);
+  transform-origin: center center;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-30px) scale(1.05); }
+}
+
+.animate-float {
+  animation: float 8s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float 12s ease-in-out infinite;
+  animation-delay: 4s;
+}
+
+/* Hero animated background */
+@keyframes hero-gradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes hero-orb-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(80px, -60px) scale(1.2); }
+  50% { transform: translate(-40px, -120px) scale(0.9); }
+  75% { transform: translate(60px, -40px) scale(1.1); }
+}
+
+@keyframes hero-orb-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(-100px, 50px) scale(1.15); }
+  50% { transform: translate(60px, 80px) scale(0.85); }
+  75% { transform: translate(-50px, -30px) scale(1.05); }
+}
+
+@keyframes hero-orb-3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(70px, 90px) scale(1.1); }
+  66% { transform: translate(-90px, -50px) scale(0.95); }
+}
+
+.hero-bg-orb-1 {
+  animation: hero-orb-1 20s ease-in-out infinite;
+}
+.hero-bg-orb-2 {
+  animation: hero-orb-2 25s ease-in-out infinite;
+}
+.hero-bg-orb-3 {
+  animation: hero-orb-3 18s ease-in-out infinite;
+}
+
+@keyframes grid-pulse {
+  0%, 100% { opacity: 0.03; }
+  50% { opacity: 0.08; }
+}
+
+.hero-grid {
+  background-size: 60px 60px;
+  background-image:
+    linear-gradient(to right, rgba(0, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 255, 255, 0.04) 1px, transparent 1px);
+  animation: grid-pulse 6s ease-in-out infinite;
+}
+
+@keyframes scan-line {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.hero-scan-line {
+  animation: scan-line 8s linear infinite;
+}
